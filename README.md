@@ -2,7 +2,7 @@
 ### Professional multi-chart TradingView desktop terminal
 ### ترمینال پیشرفته دسکتاپ چند چارته تریدینگ‌ویو با چیدمان اسپلیت و همگام‌سازی
 
-[![Version](https://img.shields.io/badge/version-1.5.0-blue.svg)](https://github.com/XUtility/MultiChart-TradingView/releases/latest)
+[![Version](https://img.shields.io/badge/version-1.5.1-blue.svg)](https://github.com/XUtility/MultiChart-TradingView/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6.svg)](https://github.com/XUtility/MultiChart-TradingView/releases/latest)
 [![License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/XUtility/MultiChart-TradingView/total?color=success)](https://github.com/XUtility/MultiChart-TradingView/releases)
@@ -24,6 +24,11 @@
 **MultiChart-TradingView** is a standalone Windows desktop terminal for active traders and technical analysts. It puts many TradingView charts on one screen — up to a 16-pane grid in a single window — and keeps symbols, crosshairs and drawings in step, **without paid layout locks and without browser extensions**.
 
 It is one native executable: a Rust/Tauri v2 shell on the outside, one WebView2 chart page per pane on the inside. Sign-in happens in a real TradingView page inside an isolated profile, so passkeys, OAuth and two-factor authentication work exactly as they do in a browser.
+
+### 🆕 What's new in 1.5.1
+
+* 📈 **MetaTrader-Style Active Position & Pending Lines** — opened trades and active pending orders now switch from heavy pre-trade pill boxes into clean 1px dash-dot MetaTrader lines (`#<ticket> buy/sell <lot>`, `sl`, `tp`, `be`, `pc`) with automatic light/dark chart text contrast and hover-only close buttons.
+* 🖱️ **One-Click `Open` Directly on Chart & Zero Sticky Preview Lines** — clicking **`Open`** directly on the on-chart preview line now executes the trade immediately, and stale mid-drag overlay states or focused inputs no longer leave preview/setup lines behind when `Keep Lines` is off.
 
 ### 🆕 What's new in 1.5.0
 
@@ -269,7 +274,7 @@ The terminal collects no telemetry of its own. The charts inside it are TradingV
 3. Verify the download if you wish:
 
 ```powershell
-Get-FileHash .\MultiChart-TradingView-1.5.0-Portable.zip -Algorithm SHA256
+Get-FileHash .\MultiChart-TradingView-1.5.1-Portable.zip -Algorithm SHA256
 # compare with the matching line in SHA256SUMS.txt
 ```
 
@@ -331,6 +336,11 @@ TradingView is a trademark of TradingView, Inc. This project is not affiliated w
 ورود به حساب در یک صفحه واقعی تریدینگ‌ویو داخل پروفایل اختصاصی انجام می‌شود، پس OAuth، پس‌کی و ورود دومرحله‌ای همان‌طور که تریدینگ‌ویو انتظار دارد کار می‌کند.
 
 > **این ریپو فقط کانال دانلود و مستندات است.** سورس برنامه در اینجا منتشر نمی‌شود؛ فایل‌های نصبی در بخش [Releases](https://github.com/XUtility/MultiChart-TradingView/releases/latest) قرار دارند.
+
+### 🆕 تازه در نسخه ۱.۵.۱
+
+* 📈 **خطوط پوزیشن باز و سفارش فعال با ظاهر متاتریدر:** پس از باز شدن معامله یا ثبت سفارش معلق، باکس‌های تنظیم اولیه جمع شده و خطوط با استایل خط‌چین‌نقطه‌ای نازک متاتریدر (`#<ticket> buy/sell <lot>`، `sl`، `tp`، `be`، `pc`) با کنتراست خودکار متن روی چارت روشن یا تیره نمایش داده می‌شوند.
+* 🖱️ **باز کردن سریع با کلیک مستقیم روی `Open` و رفع ماندن خطوط پیش‌نمایش:** امکان کلیک مستقیم روی بخش `Open` در خط پیش‌نمایش روی چارت برای اجرای فوری معامله اضافه شد و تداخل درگ ناتمام یا فوکوس ورودی‌ها هنگام خاموش بودن `Keep Lines` به‌طور کامل برطرف گردید.
 
 ### 🆕 تازه در نسخه ۱.۵.۰
 
