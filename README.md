@@ -2,7 +2,7 @@
 ### Professional multi-chart TradingView desktop terminal
 ### ترمینال پیشرفته دسکتاپ چند چارته تریدینگ‌ویو با چیدمان اسپلیت و همگام‌سازی
 
-[![Version](https://img.shields.io/badge/version-1.5.1-blue.svg)](https://github.com/XUtility/MultiChart-TradingView/releases/latest)
+[![Version](https://img.shields.io/badge/version-1.5.5-blue.svg)](https://github.com/XUtility/MultiChart-TradingView/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6.svg)](https://github.com/XUtility/MultiChart-TradingView/releases/latest)
 [![License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/XUtility/MultiChart-TradingView/total?color=success)](https://github.com/XUtility/MultiChart-TradingView/releases)
@@ -24,6 +24,24 @@
 **MultiChart-TradingView** is a standalone Windows desktop terminal for active traders and technical analysts. It puts many TradingView charts on one screen — up to a 16-pane grid in a single window — and keeps symbols, crosshairs and drawings in step, **without paid layout locks and without browser extensions**.
 
 It is one native executable: a Rust/Tauri v2 shell on the outside, one WebView2 chart page per pane on the inside. Sign-in happens in a real TradingView page inside an isolated profile, so passkeys, OAuth and two-factor authentication work exactly as they do in a browser.
+
+### 🆕 What's new in 1.5.5
+
+* 📈 **Unlimited Built-In Indicators & Local Rendering Engine** — add **40+ technical indicators** (EMA, SMA, Ichimoku Cloud, Bollinger Bands, Supertrend, RSI, MACD, VWAP, ATR, ADX, and more) directly onto every chart or sub-pane with zero TradingView free-plan indicator limits.
+* 📜 **Pine Script™ v4 / v5 / v6 Compiler & Custom Importer (`+ کد Pine`)** — paste any TradingView indicator script (including TradingFinder / SMC library imports like `OBRefiner`, `OBDrawing`, `FVGDetector`, `LiquidityFinder`, plus `type`, `method`, `enum`, `matrix`, `polyline`, `map`, `table`, `box`, `line`, `label`, `linefill`, `request.security`, `time_close()`, `input.enum`, and `input.timeframe`) and run it natively on-chart with full `chart.bg_color` / theme awareness.
+* 🎛️ **TradingView-Exact 3-Tab Indicator Settings (`Inputs` · `Style` · `Visibility`)** — every built-in and Pine indicator features three dedicated tabs:
+  * **Inputs**: grouped collapsible parameters (`group`), tooltips, inline controls, and custom scrollable dropdown menus that flip upward cleanly when near the viewport edge.
+  * **Style**: per-plot visibility toggles, color/opacity swatches, 1–4px stroke width & solid/dashed/dotted line pickers, Kumo/fill/background styling, plus `OUTPUT VALUES` (`Precision`, `Labels on price scale`, `Values in status line`) and `INPUT VALUES` (`Inputs in status line`).
+  * **Visibility**: per-timeframe range filters (`Ticks`, `Seconds 1–59`, `Minutes 1–59`, `Hours 1–24`, `Days 1–366`, `Weeks 1–52`, `Months 1–12`, `Ranges`) enforced dynamically per pane, plus `Defaults` and `Ok`.
+* 🪟 **Tray Toggle, Overlay Scroll & Live Typing UX** — single-click the system tray icon to show or hide all terminal windows cleanly, enjoy full `Quit` process cleanup across WebView2 panes, and get synchronized two-way wheel/scrollbar scrolling plus live text carets/selections inside transparent popup menus.
+
+#### 📸 New Feature Screenshots
+
+![Unlimited Built-In Indicators Catalog & Pine Script v4/v5/v6 Overlay](assets/feature-indicators-pine.png)
+
+![TradingView-Exact 3-Tab Indicator Settings: Inputs, Style & Visibility](assets/feature-3tab-settings.png)
+
+![MetaTrader-Style Active Position Lines & Expert Pro Corner HUD](assets/feature-expert-mt5-hud.png)
 
 ### 🆕 What's new in 1.5.1
 
@@ -274,7 +292,7 @@ The terminal collects no telemetry of its own. The charts inside it are TradingV
 3. Verify the download if you wish:
 
 ```powershell
-Get-FileHash .\MultiChart-TradingView-1.5.1-Portable.zip -Algorithm SHA256
+Get-FileHash .\MultiChart-TradingView-1.5.5-Portable.zip -Algorithm SHA256
 # compare with the matching line in SHA256SUMS.txt
 ```
 
@@ -336,6 +354,24 @@ TradingView is a trademark of TradingView, Inc. This project is not affiliated w
 ورود به حساب در یک صفحه واقعی تریدینگ‌ویو داخل پروفایل اختصاصی انجام می‌شود، پس OAuth، پس‌کی و ورود دومرحله‌ای همان‌طور که تریدینگ‌ویو انتظار دارد کار می‌کند.
 
 > **این ریپو فقط کانال دانلود و مستندات است.** سورس برنامه در اینجا منتشر نمی‌شود؛ فایل‌های نصبی در بخش [Releases](https://github.com/XUtility/MultiChart-TradingView/releases/latest) قرار دارند.
+
+### 🆕 تازه در نسخه ۱.۵.۵
+
+* 📈 **موتور اندیکاتورهای داخلی بدون محدودیت (بیش از ۴۰ اندیکاتور):** افزودن همزمان اندیکاتورهای پرکاربرد روی چارت اصلی و ساب‌پنل (`EMA`، `Ichimoku Cloud`، `Bollinger Bands`، `Supertrend`، `RSI`، `MACD`، `VWAP`، `ATR` و ...) بدون محدودیت تعداد اندیکاتور در پلن رایگان تریدینگ‌ویو.
+* 📜 **کامپایلر اختصاصی Pine Script نسخه ۴ / ۵ / ۶ (`+ کد Pine`):** امکان وارد کردن مستقیم کد اندیکاتورهای تریدینگ‌ویو (از جمله کتابخانه‌های سبک TradingFinder / SMC مثل `OBRefiner`، `OBDrawing`، `FVGDetector`، `LiquidityFinder`، ساختارهای `type`/`method`/`enum`/`matrix`/`polyline`/`map`، جدول `table`، باکس/خط/لیبل/فیل، `request.security`، تابع `time_close()`، `input.enum` و `input.timeframe`) همراه با تشخیص خودکار تم روشن و تیره چارت (`chart.bg_color`).
+* 🎛️ **منوی تنظیمات ۳ تبه اندیکاتورها دقیقاً مشابه تریدینگ‌ویو (`Inputs` · `Style` · `Visibility`):**
+  * **Inputs:** دسته‌بندی خودکار تنظیمات بر اساس `group` همراه با منوهای کشویی روان و پرش خودکار به بالا در لبه صفحه.
+  * **Style:** چک‌باکس مخفی/آشکارسازی هر خط و ابر، تنظیم رنگ و شفافیت (`Opacity`)، انتخاب ضخامت (`1..4px`) و نوع خط (`Solid` / `Dashed` / `Dotted`)، به‌علاوه تنظیمات `Precision`، نمایش برچسب قیمت و مقادیر در نوار وضعیت (`Status line`).
+  * **Visibility:** فیلتر دقیق نمایش اندیکاتور در هر تایم‌فریم (`Ticks`، ثانیه، دقیقه، ساعت، روز، هفته، ماه و `Ranges`) همراه با دکمه‌های **Defaults** و **Ok**.
+* 🪟 **بهبود آیکون سینی (Tray)، بسته‌شدن کامل و اسکرول دوطرفه:** باز و بسته شدن یک‌کلیکی برنامه از آیکون کنار ساعت (Tray)، خروج تمیز تمام پروسه‌های WebView2 با `Quit`، و هماهنگی کامل اسکرول دوطرفه و نشانگر تایپ در منوهای شناور.
+
+#### 📸 تصاویر امکانات جدید
+
+![کاتالوگ اندیکاتورهای بدون محدودیت و اجرای Pine Script روی چارت](assets/feature-indicators-pine.png)
+
+![منوی تنظیمات ۳ تبه Inputs، Style و Visibility دقیقاً مشابه تریدینگ‌ویو](assets/feature-3tab-settings.png)
+
+![پنجره مستقل Expert Pro HUD و خطوط پوزیشن باز متاتریدری](assets/feature-expert-mt5-hud.png)
 
 ### 🆕 تازه در نسخه ۱.۵.۱
 
