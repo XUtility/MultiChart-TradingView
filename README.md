@@ -2,7 +2,7 @@
 ### Professional multi-chart TradingView desktop terminal
 ### ترمینال پیشرفته دسکتاپ چند چارته تریدینگ‌ویو با چیدمان اسپلیت و همگام‌سازی
 
-[![Version](https://img.shields.io/badge/version-1.5.5-blue.svg)](https://github.com/XUtility/MultiChart-TradingView/releases/latest)
+[![Version](https://img.shields.io/badge/version-1.5.8-blue.svg)](https://github.com/XUtility/MultiChart-TradingView/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6.svg)](https://github.com/XUtility/MultiChart-TradingView/releases/latest)
 [![License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/XUtility/MultiChart-TradingView/total?color=success)](https://github.com/XUtility/MultiChart-TradingView/releases)
@@ -24,6 +24,20 @@
 **MultiChart-TradingView** is a standalone Windows desktop terminal for active traders and technical analysts. It puts many TradingView charts on one screen — up to a 16-pane grid in a single window — and keeps symbols, crosshairs and drawings in step, **without paid layout locks and without browser extensions**.
 
 It is one native executable: a Rust/Tauri v2 shell on the outside, one WebView2 chart page per pane on the inside. Sign-in happens in a real TradingView page inside an isolated profile, so passkeys, OAuth and two-factor authentication work exactly as they do in a browser.
+
+### 🆕 What's new in 1.5.8
+
+* 📏 **Draggable Oscillator Sub-Pane Heights & Per-Symbol Indicator Presets** — drag the top divider of any oscillator sub-pane (`MACD`, `RSI`, `Stochastic`, custom Pine sub-panes) to resize its height smoothly (double-click to reset) with persisted per-indicator heights, and save/restore per-symbol indicator presets cleanly.
+* 📜 **Pine Script™ v4–v6 Engine Upgrades & Live Preview Diagnostics** — added Pine v4 bare `security()` and helper-mediated `request.security` HTF evaluation, tuple indexing, `math.log10`, `ta.adosc` / `ta.anchored_vwap`, `var bgcolor` & Boitoki-style library helpers, plus `previewPineIndicator` drawable diagnostics, empty-gate warnings, and unsupported-function reporting.
+
+### 🆕 What's new in 1.5.7
+
+* ↔️ **Every chart divider is now draggable** — rows, columns, nested splits and every grid layout (up to 16 panes) get the same grab-and-resize divider as TradingView. The seam stays a slim 1px line with a forgiving 6px hit area, charts resize live while you drag, double-click restores an even split, and each workspace remembers its own pane sizes.
+* 🏷️ **PDL/PWL labels no longer float without their line** — previous-day and previous-week levels only render their tag when the horizontal line is actually inside the visible time and price range, so panning or zooming can no longer leave a stray `PDL`/`PWL` label pinned to the chart edge.
+
+### 🆕 What's new in 1.5.6
+
+* 🏷️ **Candle prices are back — in the place you choose** — the `O · H · L · C` row returns as a live readout that follows the crosshair and snaps back to the newest bar when the pointer leaves. Pick the placement once in **Settings → Toolbar**: **next to the symbol** (TradingView's own legend row, exactly like the web chart) or **inside the Chart Info strip** we added ourselves. Precision comes from the symbol itself (five digits for EURUSD, two for XAUUSD), the close and the change are coloured by candle direction, and one click turns it off.
 
 ### 🆕 What's new in 1.5.5
 
@@ -244,6 +258,25 @@ In short: a free plan gives a couple of weeks of 1-minute data and about ten mon
 #### ⚡ Clean by default
 * No sidebars, no promotional banners, no bottom clutter — the screen belongs to the charts.
 
+#### 🧩 Pine Script support matrix (custom indicators)
+
+The in-app Pine engine (`src/pine-engine.js`) covers the price/volume surface used by the
+vast majority of published indicators:
+
+| Area | Supported |
+| :--- | :--- |
+| `ta.*` | 70+ functions: sma/ema/rma/wma/hma/vwma/swma/alma/dema/tema, rsi, atr, macd, bb/bbw, kc/kcw, stoch, cci, supertrend, dmi, vwap/anchored_vwap, obv/mfi/accdist/adosc, pivots, highest/lowest(+bars), crossover/crossunder/cross, change, barssince, valuewhen, linreg, sar, tsi, cmo, rci, kvo, percentrank/percentiles, correlation/covariance, cum, stdev/dev/variance/median/mode, iii/nvi/pvi/pvt/wad, roc/mom/wpr, cog, range |
+| `math.*` / `str.*` | Full common sets (abs/max/min/sqrt/pow/log/log10/exp/round*/trig/hyperbolic/sign/avg/sum/median/random; tostring/tonumber/format/split/trim/pos/substring/replace*/repeat/match/length/case/starts·ends·contains) |
+| `array.*` / `matrix.*` / `map.*` | Broad standard sets incl. method syntax (`a.push(x)`) |
+| Drawings | plot/plotshape/plotchar/plotarrow/hline/fill/bgcolor + line/box/label/table/polyline objects with getters/setters |
+| Data | `request.security` incl. the Pine v4 bare `security()` spelling, helper-function mediated calls, lookahead on/off; `request.security_lower_tf` (approximate: chart-resolution values) |
+| Language | v1–v6 surface used in practice: var/varip, ternary, if/for/while/switch, tuples + destructuring, UDTs + methods, history `x[n]`, inputs of every type, `import` of TradingView/ta & ZigZag, common community libraries (TradingFinder SMC family) |
+| Not supported | Fundamental/market-data requests (`request.financial/dividends/earnings/splits/quandl/economic/footprint`) — no data feed; full `strategy.*` backtest execution in indicator mode |
+
+Anything unsupported is reported on the chart as **“Unsupported Pine function(s): …”**
+instead of silently drawing nothing, and the importer dry-runs your script on sample bars
+before saving so you see the failure (or the “all master inputs are off” warning) up front.
+
 ### 🏗️ How it works
 
 | Layer | What it does |
@@ -292,7 +325,7 @@ The terminal collects no telemetry of its own. The charts inside it are TradingV
 3. Verify the download if you wish:
 
 ```powershell
-Get-FileHash .\MultiChart-TradingView-1.5.5-Portable.zip -Algorithm SHA256
+Get-FileHash .\MultiChart-TradingView-1.5.8-Portable.zip -Algorithm SHA256
 # compare with the matching line in SHA256SUMS.txt
 ```
 
@@ -354,6 +387,15 @@ TradingView is a trademark of TradingView, Inc. This project is not affiliated w
 ورود به حساب در یک صفحه واقعی تریدینگ‌ویو داخل پروفایل اختصاصی انجام می‌شود، پس OAuth، پس‌کی و ورود دومرحله‌ای همان‌طور که تریدینگ‌ویو انتظار دارد کار می‌کند.
 
 > **این ریپو فقط کانال دانلود و مستندات است.** سورس برنامه در اینجا منتشر نمی‌شود؛ فایل‌های نصبی در بخش [Releases](https://github.com/XUtility/MultiChart-TradingView/releases/latest) قرار دارند.
+
+### 🆕 تازه در نسخه ۱.۵.۸
+
+* 📏 **تنظیم ارتفاع اوسیلاتورها با موس و پریست اندیکاتور برای هر نماد:** خط بالای هر ساب‌پنل اوسیلاتور (`MACD`، `RSI` و اندیکاتورهای Pine) قابل گرفتن و کشیدن با موس برای تغییر ارتفاع است (با دابل‌کلیک به اندازهٔ پیش‌فرض برمی‌گردد) و تنظیمات هر نماد به‌صورت جداگانه ذخیره می‌شود.
+* 📜 **ارتقای موتور Pine Script نسخه ۴ تا ۶ و عیب‌یابی پیش‌نمایش:** پشتیبانی کامل از `security()` نسخه ۴ و فراخوانی‌های `request.security` از طریق توابع کمکی، ایندکس تاپل‌ها، `math.log10`، `ta.adosc`، `ta.anchored_vwap`، متغیرهای هم‌نام دستورات (`var bgcolor`)، توابع سبک Boitoki و نمایش دقیق آمار رسم و خطاهای پیش‌نمایش اندیکاتورها.
+
+### 🆕 تازه در نسخه ۱.۵.۶
+
+* 🏷️ **قیمت کندل برگشت — هرجا که خودتان انتخاب کنید:** ردیف `O · H · L · C` دوباره روی چارت می‌آید، به‌صورت زنده با کراس‌هیر روی کندل‌ها حرکت می‌کند و با بیرون رفتن موس به آخرین کندل برمی‌گردد. محلش را یک‌بار در **تنظیمات ← نوار ابزار** انتخاب می‌کنید: **کنار نماد** (همان ردیف راهنمای خود تریدینگ‌ویو، دقیقاً مثل نسخه وب) یا **داخل نوار اطلاعات چارت** که خودمان اضافه کردیم. تعداد اعشار از خود نماد خوانده می‌شود (EURUSD پنج رقم، XAUUSD دو رقم)، مقدار بسته و درصد تغییر بر اساس جهت کندل رنگ می‌گیرند و با یک کلیک هم خاموش می‌شود.
 
 ### 🆕 تازه در نسخه ۱.۵.۵
 
@@ -498,6 +540,12 @@ TradingView is a trademark of TradingView, Inc. This project is not affiliated w
 * 🔐 **ورود به حساب و ماندگاری:** ورود در صفحه واقعی تریدینگ‌ویو داخل هر پروفایل انجام می‌شود و نام حساب همان پروفایل به شبکه Accounts گزارش می‌شود (قابل پنهان‌سازی با **Hide names**)؛ رسم‌ها، اندیکاتورها، قالب‌ها و تنظیمات هر حساب در همان نشست پروفایل باقی می‌ماند. ترمینال خودش هیچ تله‌متری جمع نمی‌کند؛ چارت‌های داخل آن صفحات تریدینگ‌ویو هستند و مثل مرورگر رفتار می‌کنند.
 * 🛡️ **سطح تماس محدود:** صفحه چارت‌ها فقط از طریق کانال یک‌طرفه `document.title` با ترمینال حرف می‌زنند و هیچ دسترسی IPC ندارند؛ پس یک صفحه نمی‌تواند به بدنه برنامه فرمان بدهد. پنجره‌های pop-up و `window.open` هرگز داخل ترمینال باز نمی‌شوند و به مرورگر پیش‌فرض می‌روند. ورودی نماد و تایم‌فریم قبل از رسیدن به چارت اعتبارسنجی می‌شود.
 * ⚡ **محیط تمیز:** بدون سایدبار، تبلیغ و شلوغی — کل صفحه مال چارت‌هاست.
+
+#### 🧩 ماتریس پشتیبانی Pine Script (اندیکاتورهای سفارشی)
+
+موتور Pine داخلی (`src/pine-engine.js`) سطح قیمتی/حجمی رایج در بیشتر اندیکاتورهای منتشرشده را پوشش می‌دهد: بیش از ۷۰ تابع `ta.*` (میانگین‌ها، RSI، MACD، بولینگر، سوپرترند، VWAP و anchored VWAP، پیوت‌ها و…)، مجموعه‌ی کامل `math.*` و `str.*`، بخش عمده‌ی `array.*`/`matrix.*`/`map.*`، همه‌ی رسم‌ها (plot، خط، باکس، لیبل، جدول، fill و…)، ‏`request.security` از جمله املای قدیمی `security()` در Pine v4 و فراخوانی از طریق توابع کمکی، و سطح زبان v1 تا v6 در عمل (var، حلقه، switch، تاپل، UDT و متد، import کتابخانه‌های TradingView و خانواده‌ی SMC در TradingFinder).
+
+پشتیبانی نمی‌شوند: درخواست‌های داده‌ی بنیادی (`request.financial`، سود تقسیمی، earnings و…) چون فید داده نداریم، و اجرای کامل بک‌تست `strategy.*` در حالت اندیکاتور. هر تابع پشتیبانی‌نشده به‌جای سکوت، روی چارت با پیام «Unsupported Pine function» مشخص می‌شود و هنگام Import هم اسکریپت روی داده‌ی نمونه تست می‌شود تا قبل از افزودن، نتیجه را ببینید.
 
 ### ⏮️ تاریخچه داده برای بک‌تست
 
